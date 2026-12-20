@@ -47,6 +47,23 @@ A second version of the same setup, with a 1:2 profit target and a "do not chase
 -0.02% per trade over 704 trades, profit factor 1.00. The filter had been chosen by looking at the 2008-2019 trades,
 which is exactly what check 6 exists to catch.
 
+## A second example: a popular day-trading skill pack
+
+[day-trader-skill](https://github.com/jakeschincariol/day-trader-skill) is an open-source pack of Claude skills built
+around an opening-range breakout. It is honest about its odds (its own README calls its example "close to a coin flip").
+The 12 checks put numbers on that, using its default rule on Indian (NSE) stocks, not the US market it is written for:
+
+| | 2022-2024 | 2025-Nov 2026 (unseen) |
+|---|---|---|
+| Breakout signals | 110,859 | 71,326 |
+| Result per trade before costs | -0.024R | -0.005R |
+| Result per trade after Indian costs | -0.214R | -0.194R |
+| Random entries, same stop and target, before costs | +0.015R | +0.007R |
+
+It fails 10 of the 12 checks. Before costs the entry is no better than random; with a stop about 0.8% away, costs do the
+rest. The full write-up, with the pass marks fixed beforehand and the limits of the test, is in
+[examples/day-trader-skill-orb.md](examples/day-trader-skill-orb.md).
+
 ## Does the skill change what Claude does?
 
 In a small test, fresh Claude agents were given a tempting backtest with clean data, realistic fills and a hold-out, and
